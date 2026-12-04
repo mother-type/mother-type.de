@@ -1,39 +1,54 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { fetchFontCatalog } from '../lib/fonts.js';
 import FontDemo from '../components/FontDemo.jsx';
 
 function Home() {
-  const [data, setData] = useState({});
+  const [fonts, setFonts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    async function fetchData() {
-      try {
-        const response = await fetch('/repos_metadata.json');
-        if (!response.ok) {
-          throw new Error('Failed to fetch data');
-        }
-        const jsonData = await response.json();
-        setData(jsonData);
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      }
-    }
-    
-    fetchData();
+    document.title = 'Mother Type';
+    let cancelled = false;
+    fetchFontCatalog()
+      .then((data) => {
+        if (!cancelled) setFonts(Array.isArray(data) ? data : []);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
+  if (loading) {
+    return <div className="StatusBox">Loading...</div>;
+  }
+
+  if (error) {
+    return <div className="StatusBox">Error: {error.message}</div>;
+  }
 
   return (
     <div>
-      {Object.keys(data).map((id) => (
-        <div key={id}>
-          <FontDemo 
-            title={data[id].metadata.typeface_family.name} 
-            text={data[id].metadata.typeface_family.sample_text[0]["en_us"]}
-            fontFamily={data[id].name}
-            link={data[id].url}
+      {fonts.map((font) => {
+        const family = font.metadata?.typeface_family || {};
+        return (
+          <FontDemo
+            key={font.name}
+            title={family.name || font.name}
+            text={family.sample_text?.[0]?.en_us || 'The quick brown fox jumps over the lazy dog'}
+            fontFamily={font.name}
+            link={font.url}
             showDownload={true}
+            showSpecs={false}
           />
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

@@ -1,61 +1,240 @@
+.AlphabetGrid__header {
+  flex-wrap: wrap;
+}
+
+.AlphabetGrid__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .AlphabetGrid {
-	display: flex;	
-	padding: 1rem;
+  display: grid;
+  grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
 }
 
 .AlphabetGrid__sidebar {
-	flex: 30%;
+  border-right: 1px solid var(--border);
+  background: var(--sheet-bg);
+}
+
+.GlyphInspector {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--sheet-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.GlyphInspector__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border-grid);
+  background: var(--header-bg);
+  font-size: 0.82rem;
+}
+
+.GlyphInspector__code {
+  font-weight: 700;
+}
+
+.GlyphInspector__stage {
+  background-color: var(--sheet-bg);
+  background-image:
+    linear-gradient(to right, var(--surface) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surface) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border-bottom: 1px solid var(--border-grid);
+  overflow: hidden;
+}
+
+.GlyphInspector__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.GlyphInspector__svg-char {
+  fill: var(--ink);
+}
+
+.GlyphInspector__svg-guide line {
+  stroke: var(--border-grid);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.GlyphInspector__svg-guide.is-base line {
+  stroke: var(--ink);
+  stroke-dasharray: none;
+  opacity: 0.45;
+}
+
+.GlyphInspector__svg-guide text {
+  fill: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+}
+
+.GlyphInspector__svg-guide.is-base text {
+  fill: var(--ink);
+}
+
+.GlyphInspector__svg-advance line {
+  stroke: var(--border-grid);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.GlyphInspector__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  font-size: 0.76rem;
+}
+
+.GlyphInspector__meta > div {
+  padding: 0.75rem 0.9rem;
+  border-right: 1px solid var(--border-grid);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.GlyphInspector__meta > div:last-child {
+  border-right: none;
+}
+
+.GlyphInspector__meta-label {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
 }
 
 .AlphabetGrid__main {
-	flex: 30%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
 }
 
-@media only screen and (max-width: 1000px) {
-	.AlphabetGrid {
-		flex-direction: column;
-	}
-	.AlphabetGrid__sidebar {
-		flex: 100%;
-	}
-	
-	.AlphabetGrid__main {
-		flex: 100%;
-	}
+.AlphabetGrid__group {
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
 }
 
+.AlphabetGrid__group:last-child {
+  border-bottom: none;
+}
+
+.AlphabetGrid__group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.AlphabetGrid__group-header h3 {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
 
 .AlphabetGrid__glyphs-list {
-	margin: 0;
-	margin-bottom: 0px;
-	padding: 0;
-	list-style: none;
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
+  margin: 0 -1px -1px 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  background: var(--sheet-bg);
 }
 
 .AlphabetGrid__glyphs-list li {
-	font-size: 1.5rem;
-	line-height: 4rem;
-	flex-basis: 4rem;	
-	flex-shrink: 0;
-	border: 1px solid #dddddd;
-	/* margin: 0px -1px -1px 0px; */
-	text-align: center;
-	transition: background-color var(--transition-fast);
+  display: flex;
+  border-right: 1px solid var(--border-grid);
+  border-bottom: 1px solid var(--border-grid);
 }
 
-.AlphabetGrid__glyphs-list li:hover {
-	border: 1px solid black;
-	background-color: rgb(215, 215, 215);
+.AlphabetGrid__cell {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 60px;
+  background: var(--sheet-bg);
+  color: var(--ink);
+  border: none;
+  font-size: 1.55rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
-.AlphabetGrid__glyphs-listt.selected {
-	margin-top: 4rem;
+.AlphabetGrid__cell:hover {
+  background: var(--cell-hover);
 }
 
-.AlphabetGrid__glyphs-list.selected li {
-	font-size: 10rem;
-	padding: 7rem;
+.AlphabetGrid__cell.is-selected {
+  background: var(--ink);
+  color: var(--sheet-bg);
+}
+
+.AlphabetGrid__cell.is-missing {
+  opacity: 0.25;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--sheet-bg),
+    var(--sheet-bg) 5px,
+    var(--surface) 5px,
+    var(--surface) 10px
+  );
+}
+
+.AlphabetGrid__cell.is-missing.is-selected {
+  opacity: 0.85;
+  background: var(--ink);
+  color: var(--sheet-bg);
+}
+
+@media only screen and (max-width: 900px) {
+  .AlphabetGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .AlphabetGrid__sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .GlyphInspector {
+    position: static;
+    border-bottom: none;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .GlyphInspector__top {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .GlyphInspector__meta > div {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .AlphabetGrid__group-header {
+    padding: 0.45rem 0.7rem;
+  }
+
+  .AlphabetGrid__glyphs-list {
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  }
+
+  .AlphabetGrid__cell {
+    height: 46px;
+    font-size: 1.3rem;
+  }
 }

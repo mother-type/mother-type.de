@@ -1,78 +1,107 @@
-/* Circle before slider */
-.Slider__container {
-    display: flex;
-    align-items: center;
+.Slider__field {
+  min-width: 0;
+  padding: 0.8rem 1.05rem;
+  background: var(--sheet-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-  
+
+.Slider__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.Slider__label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.Slider__value {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sharp square-capped retro slider (0px border radius) */
+.Slider__container {
+  display: flex;
+  align-items: center;
+}
+
 .Slider__container::before,
 .Slider__container::after {
   content: '';
   display: block;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: white;
-  border: 1px solid black;
+  width: 8px;
+  height: 8px;
+  background: var(--sheet-bg);
+  border: 1px solid var(--border);
   align-self: center;
   flex-shrink: 0;
 }
 
-/* Circle before slider */
-.Slider__container::before {
-  margin-right: 0px; /* Adjust spacing as needed */
-  z-index: 0;
-}
-
-/* Circle after slider */
-.Slider__container::after {
-  margin-left: 0px; /* Adjust spacing as needed */
-}
-
-/* Slider styling */
 .Slider {
   -webkit-appearance: none;
   appearance: none;
-  width: calc(240px - 30px);
-  height: 20px; /* match thumb height so no margin-top hack needed */
+  width: 100%;
+  min-width: 0;
+  height: 18px;
   background: transparent;
   outline: none;
-  margin: 10px 0;
+  margin: 0;
   border: none;
 }
 
-/* webkit track */
 .Slider::-webkit-slider-runnable-track {
   height: 1px;
-  background: #D9D9D9;
-  border-radius: 5px;
+  background: var(--border-grid);
 }
 
-/* webkit thumb */
 .Slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: white;
-  border: 1px solid black;
+  width: 10px;
+  height: 14px;
+  background: var(--sheet-bg);
+  border: 1px solid var(--border);
   cursor: pointer;
-  margin-top: -8px;
+  margin-top: -6.5px;
 }
 
-/* Firefox track */
+.Slider::-webkit-slider-thumb:hover {
+  background: var(--ink);
+}
+
 .Slider::-moz-range-track {
   height: 1px;
-  background: #D9D9D9;
-  border-radius: 5px;
+  background: var(--border-grid);
 }
 
-/* Firefox thumb */
 .Slider::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: white;
-  border: 1px solid black;
+  width: 10px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--sheet-bg);
+  border: 1px solid var(--border);
   cursor: pointer;
+}
+
+.Slider::-moz-range-thumb:hover {
+  background: var(--ink);
+}
+
+@media only screen and (max-width: 768px) {
+  .Slider__field {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .Slider__header {
+    margin-bottom: 0.2rem;
+  }
 }
