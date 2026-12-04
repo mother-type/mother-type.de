@@ -1,5 +1,12 @@
 import '../css/components/Table.css'
 
+function formatField(value) {
+  if (Array.isArray(value)) {
+    return value.join(', ') || "N/A";
+  }
+  return value || "N/A";
+}
+
 function Table({ designer, tags, similarFonts, tools, writingSystems, license, published }) {
   return (
     <table>
@@ -16,27 +23,27 @@ function Table({ designer, tags, similarFonts, tools, writingSystems, license, p
         </tr>
         <tr>
           <td>Tags</td>
-          <td>{tags.join(', ') || "N/A"}</td>
+          <td>{formatField(tags)}</td>
         </tr>
         <tr>
           <td>Similar Fonts</td>
-          <td>{similarFonts.join(', ') || "N/A"}</td>
+          <td>{formatField(similarFonts)}</td>
         </tr>
         <tr>
           <td>Built With</td>
-          <td>{tools}</td>
+          <td>{formatField(tools)}</td>
         </tr>
         <tr>
           <td>Writing systems</td>
-          <td>{writingSystems}</td>
+          <td>{formatField(writingSystems)}</td>
         </tr>
         <tr>
           <td>License</td>
-          <td>{license}</td>
+          <td>{formatField(license)}</td>
         </tr>
         <tr>
           <td>Published</td>
-          <td>{published}</td>
+          <td>{formatField(published)}</td>
         </tr>
       </tbody>
     </table>

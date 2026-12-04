@@ -56,7 +56,8 @@ function Font({ fontData }) {
 	const {
 		name: fontName = "N/A",
 		sample_text: sampleText = [],
-		description = "N/A",
+		description,
+		desccription,
 		designer = [],
 		tags = [],
 		similar_fonts = [],
@@ -64,8 +65,9 @@ function Font({ fontData }) {
 		writing_systems = "N/A",
 		license = "N/A",
 		published = "N/A",
-		repository_url,
 	} = typeface_family || {};
+	const fontDescription = description || desccription || "N/A";
+	const sourceUrl = `https://github.com/mother-type/${name}`;
   
 	return (
 		<div>
@@ -82,7 +84,7 @@ function Font({ fontData }) {
 					<a className="button" href={`https://github.com/mother-type/${name}/raw/main/fonts/${name}.zip`} download>
 						<u>Download Specimen</u>
 					</a>
-					<a className={repository_url ? "button" : "hidden"} href={repository_url || "#"}>
+					<a className="button" href={sourceUrl}>
 						<u>Source Files</u>
 					</a>
 				</div>
@@ -98,7 +100,7 @@ function Font({ fontData }) {
 			</div>
 			<div className='flex-child'>
 				<h3>About {fontName}</h3>
-				<p>{description}</p>
+				<p>{fontDescription}</p>
 			</div>
 
 			</div>

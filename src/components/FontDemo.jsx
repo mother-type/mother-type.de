@@ -65,8 +65,9 @@ function FontDemo(props) {
       {`
         @font-face {
           font-family: '${props.fontFamily.replace(/'/g, "\\'")}';
-          src: url('https://raw.githubusercontent.com/mother-type/${props.fontFamily}/main/fonts/${props.fontFamily}-Regular.woff') format('woff');
-          /* Add additional font formats if necessary */
+          src: url('https://raw.githubusercontent.com/mother-type/${props.fontFamily}/main/fonts/${props.fontFamily}-Regular.woff2') format('woff2'),
+               url('https://raw.githubusercontent.com/mother-type/${props.fontFamily}/main/fonts/${props.fontFamily}-Regular.woff') format('woff'),
+               url('https://raw.githubusercontent.com/mother-type/${props.fontFamily}/main/fonts/${props.fontFamily}-Regular.otf') format('opentype');
         }
 
         .${props.fontFamily}-class {

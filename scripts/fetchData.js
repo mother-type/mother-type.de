@@ -36,8 +36,17 @@ async function fetchData() {
             const metadataContent = Buffer.from(metadata.content, 'base64').toString('utf-8');
             const parsedMetadata = YAML.parse(metadataContent);
 
-            // Convert keys and values from kebab-case to snake_case
+            // Convert keys from kebab-case to snake_case without corrupting values like URLs
             const convertedMetadata = convertToSnakeCase(parsedMetadata);
+            if (convertedMetadata?.typeface_family) {
+              if (!convertedMetadata.typeface_family.description && convertedMetadata.typeface_family.desccription) {
+                convertedMetadata.typeface_family.description = convertedMetadata.typeface_family.desccription;
+                delete convertedMetadata.typeface_family.desccription;
+              }
+              if (repo.html_url) {
+                convertedMetadata.typeface_family.repository_url = repo.html_url;
+              }
+            }
 
             return { name: repo.name, metadata: convertedMetadata, url: camelToKebabCase(repo.name) };
           }
@@ -68,7 +77,7 @@ async function fetchData() {
   }
 }
 
-// Function to convert keys and values from kebab-case to snake_case
+// Function to convert object keys from kebab-case to snake_case
 function convertToSnakeCase(obj) {
   if (typeof obj !== 'object' || obj === null) {
     return obj;
@@ -81,7 +90,7 @@ function convertToSnakeCase(obj) {
   return Object.fromEntries(
     Object.entries(obj).map(([key, value]) => [
       key.replace(/-/g, '_'), // Convert key from kebab-case to snake_case
-      typeof value === 'string' && value.includes('-') ? value.replace(/-/g, '_') : convertToSnakeCase(value) // Convert value from kebab-case to snake_case
+      convertToSnakeCase(value)
     ])
   );
 }
