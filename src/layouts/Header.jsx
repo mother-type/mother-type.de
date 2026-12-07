@@ -1,24 +1,20 @@
-import '../css/index.css';
-import '../css/elements/grid.css';
-import MenuItem from './MenuItem.jsx';
+import "../css/index.css";
+import "../css/elements/grid.css";
+import MenuItem from "./MenuItem.jsx"
 
-function Header({ theme, onToggleTheme }) {
-  return (
-    <header className="site-header">
-      <nav className="nav-grid" aria-label="Primary">
-        <MenuItem href="/" color="black" text="Mother" logo={true} isActive={false} />
-        <div className="grid-item nav-grid__spacer" aria-hidden="true" />
-        <MenuItem href="/about" color="gray" text="About" />
-        <MenuItem href="mailto:itsprinterscanner@gmail.com" color="blue" text="Contact" />
-        <MenuItem
-          color="green"
-          text={theme === 'dark' ? 'Light' : 'Dark'}
-          rightText={theme === 'dark' ? '☀' : '☾'}
-          onClick={onToggleTheme}
-        />
-      </nav>
-    </header>
-  );
+
+function Header() {
+	return (
+		<div>
+			<div className="grid-layout condensed-grid">
+				<MenuItem href="/" color="black" text="Mother" logo={true} />
+				<div className="grid-item span-3"></div>
+				<MenuItem href="/about" color="gray" text="About" />
+				<MenuItem href="mailto:itsmothertype@gmail.com" color="blue" text="Contact" />
+			</div>
+		</div>
+	)
 }
 
 export default Header;
+	

@@ -1,39 +1,52 @@
+:root {
+	--button-color: #9DBEFF;
+	--button-hover: #c9dbff;
+}
+
 .button {
-  -webkit-appearance: none;
-  appearance: none;
-  background-color: var(--accent);
-  color: var(--accent-ink);
-  border: 1px solid var(--border);
-  padding: 0.45rem 0.85rem;
-  cursor: pointer;
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  text-decoration: none;
-  line-height: 1.2;
+    background-color: var(--button-color);
+    color: black;
+    border: 1px solid;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+}
+
+
+.button +  .button {
+	margin-left: 10px;
+}
+
+@media only screen and (max-width: 1000px) {
+    .button +  .button {
+        margin-left: 0px;
+        margin-top: 10px;
+    }
+    
 }
 
 .button:hover {
-  background-color: var(--accent-hover);
-  color: var(--accent-ink);
-  text-decoration: none;
+    background-color: var(--button-hover);
+    border-bottom-left-radius: 15px;
+    border-color: transparent;
+    color: black;
 }
 
-.button--secondary {
-  background-color: var(--sheet-bg);
-  color: var(--ink);
+
+.corner-button {
+    border-top: none;
+    border-right: none;
+    position: absolute;
+    right: 0;
+    top: 0;
 }
 
-.button--secondary:hover {
-  background-color: var(--cell-hover);
-  color: var(--ink);
+.corner-button:hover {
+    color: black;
+    border-bottom-left-radius: 15px;
 }
 
-.button--compact {
-  padding: 0.35rem 0.72rem;
-  font-size: 0.82rem;
-}

@@ -13,7 +13,7 @@ Our typefaces are shared and distributed via the Unified Font Repository. These 
 
 ## Submissions
 
-If you would like to submit a font, email us at [itsprinterscanner@gmail.com](mailto:itsprinterscanner@gmail.com), or make a fork of the Unified Font Repository on [GitHub](https://github.com/mother-type).
+If you would like to submit a font, email us at [itsmothertype@gmail.com](mailto:itsmothertype@gmail.com), or make a fork of the Unified Font Repository on [GitHub](https://github.com/mother-type).
 
 ## Installation and Setup
 
@@ -46,6 +46,6 @@ All our typefaces are distributed under the [SIL Open Font License (OFL)](https:
 
 ## Contact
 
-**Email**: [itsprinterscanner@gmail.com](mailto:itsprinterscanner@gmail.com)
+**Email**: [itsmothertype@gmail.com](mailto:itsmothertype@gmail.com)
 **Website**: [mother-type.de](https://mother-type.de)
 

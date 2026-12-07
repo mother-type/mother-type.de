@@ -1,33 +1,12 @@
-.ColorPicker__field {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.3rem;
-}
-
-.ColorPicker__label {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-
 .ColorPicker {
   display: flex;
-  align-items: center;
-  gap: 0.35rem;
 }
-
+  
 .ColorPicker__option {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  padding: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-right: 15px;
   cursor: pointer;
-  border: 1px solid var(--border);
-}
-
-.ColorPicker__option.is-selected {
-  outline: 1px solid var(--border);
-  outline-offset: 2px;
+  border: 1px solid;
 }
